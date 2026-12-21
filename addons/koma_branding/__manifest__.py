@@ -27,6 +27,7 @@ des données (modifiables dans Paramètres > Sociétés).
     "data": [
         "data/branding_data.xml",
         "views/webclient_templates.xml",
+        "views/website_contact.xml",
     ],
     "assets": {
         # Prepended so our values win over every `!default` in web's variables.
