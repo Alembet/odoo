@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate: written once at install. A later edit made by an administrator
+         (Paramètres > Sociétés / Site web) survives module upgrades. -->
+    <data noupdate="1">
+
+        <record id="base.main_company" model="res.company">
+            <field name="name">Polyclinique Koma</field>
+            <field name="logo" type="base64" file="koma_branding/static/img/logo.png"/>
+            <!-- Report layout (devis, factures, bulletins) : marine du logo en
+                 couleur principale, rouge Koma en secondaire. -->
+            <field name="primary_color">#363865</field>
+            <field name="secondary_color">#961d20</field>
+            <!-- Open Sans = police de texte du site koma-ga.com ; Odoo la sert
+                 localement pour les rapports PDF. -->
+            <field name="font">Open_Sans</field>
+        </record>
+
+        <record id="website.default_website" model="website">
+            <field name="name">Polyclinique Koma</field>
+            <!-- Replaces the grey "YourLogo" placeholder in the site header,
+                 which also frames the login page. -->
+            <field name="logo" type="base64" file="koma_branding/static/img/logo.png"/>
+            <field name="favicon" type="base64" file="koma_branding/static/img/favicon.ico"/>
+        </record>
+
+    </data>
+</odoo>

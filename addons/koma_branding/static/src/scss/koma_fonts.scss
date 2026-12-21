@@ -1,0 +1,57 @@
+// Montserrat, the koma-ga.com heading face, served from Odoo's own bundled
+// copy (web/static/fonts/google). No request leaves the Odoo host: Google
+// Fonts would send every staff member's IP to a third party on each visit.
+// Only the two weights actually used are declared.
+
+@font-face {
+    font-family: 'Koma Montserrat';
+    src: url('/web/static/fonts/google/Montserrat/Montserrat-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Koma Montserrat';
+    src: url('/web/static/fonts/google/Montserrat/Montserrat-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+// Open Sans: website text face (see $o-theme-font-configs). Declaring a face
+// downloads nothing by itself: the browser fetches a file only when text is
+// set in it, so the back-office, which never uses it, pays no cost.
+@font-face {
+    font-family: 'Koma Open Sans';
+    src: url('/web/static/fonts/google/Open_Sans/Open_Sans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Koma Open Sans';
+    src: url('/web/static/fonts/google/Open_Sans/Open_Sans-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Koma Open Sans';
+    src: url('/web/static/fonts/google/Open_Sans/Open_Sans-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Koma Open Sans';
+    src: url('/web/static/fonts/google/Open_Sans/Open_Sans-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+$koma-heading-font: 'Koma Montserrat', $o-font-family-sans-serif;

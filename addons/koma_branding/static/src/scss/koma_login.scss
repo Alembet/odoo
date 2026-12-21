@@ -1,0 +1,88 @@
+// Login page. Two layouts exist:
+//   .oe_website_login_container  Website installed (this deployment): the form
+//                                sits in a website page, under the site header
+//                                that carries the Koma seal.
+//   .o_koma_login                 Website absent: web.login_layout's own card,
+//                                with the company logo on top.
+// The website theme drives frontend colours, so buttons are pinned to the Koma
+// navy here instead of inheriting the default website palette.
+
+@mixin koma-login-card {
+    border-top: 4px solid $koma-crimson;
+    // Square top: a 4px rule bent round a radius thins at the corners.
+    border-radius: 0 0 0.5rem 0.5rem;
+    background-color: #fff;
+    box-shadow: 0 0.5rem 1.5rem rgba($koma-navy, 0.12);
+
+    .form-label,
+    label {
+        font-weight: 600;
+        color: $koma-navy;
+    }
+
+    .btn-primary {
+        background-color: $koma-navy;
+        border-color: $koma-navy;
+        color: #fff;
+        font-family: $koma-heading-font;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+
+        &:hover,
+        &:focus {
+            background-color: $koma-navy-dark;
+            border-color: $koma-navy-dark;
+        }
+
+        &:focus-visible {
+            box-shadow: 0 0 0 0.25rem rgba($koma-navy, 0.35);
+        }
+    }
+
+    .form-control:focus {
+        border-color: $koma-navy;
+        box-shadow: 0 0 0 0.25rem rgba($koma-navy, 0.2);
+    }
+
+    a:not(.btn):not(.list-group-item),
+    .btn-link {
+        color: $koma-navy;
+    }
+}
+
+.oe_website_login_container {
+    @include koma-login-card;
+    max-width: 400px;
+    margin: 3rem auto;
+    padding: 1.5rem 1.75rem 1.5rem;
+
+    // Empty editor drop zone and the user-switch placeholder add dead space
+    // above the first field when they render nothing. In the website editor
+    // the zone gets .o_editable and stays visible, so snippets can be dropped.
+    > .oe_structure:empty:not(.o_editable),
+    > owl-component:empty {
+        display: none;
+    }
+}
+
+.o_koma_login {
+    @include koma-login-card;
+    max-width: 340px !important; // core sets 300px inline; room for the seal
+    background-color: #fff !important;
+
+    .card-body {
+        padding: 2rem 1.75rem 1.5rem;
+    }
+
+    // The seal is circular: give it a little more presence than a wordmark.
+    img[alt='Logo'] {
+        max-height: 140px !important;
+    }
+}
+
+.o_koma_login_footer {
+    color: #5c5e7a; // koma-spa --text-muted, 6.3:1 on white
+    font-family: $koma-heading-font;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
