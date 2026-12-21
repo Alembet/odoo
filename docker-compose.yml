@@ -42,7 +42,7 @@ services:
       - "8030:8030"
     environment:
       ODOO_URL: "http://odoo:8069"
-      ODOO_DB: "odopk"
+      ODOO_DB: "koma"
       # Sourced from the git-ignored .env file (defaults keep dev working if unset).
       ODOO_SERVICE_LOGIN: "${ODOO_SERVICE_LOGIN:-admin}"
       ODOO_SERVICE_PASSWORD: "${ODOO_SERVICE_PASSWORD:-admin}"
