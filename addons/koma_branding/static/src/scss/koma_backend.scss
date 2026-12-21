@@ -1,0 +1,27 @@
+// Back-office: brand touches only where they help orientation. Body text and
+// list/form data keep Odoo's system font stack: it is tuned for dense tables,
+// and a wider web font there would cost rows per screen for nursing staff.
+
+// Crimson accent under the navy navbar, drawn as an inset shadow so the
+// navbar height (and every layout computed from it) stays unchanged.
+.o_main_navbar {
+    box-shadow: inset 0 -2px 0 $koma-crimson;
+}
+
+// App name in the navbar, record titles and dialog titles: Montserrat, the
+// koma-ga.com heading face, so the back-office reads as the same institution.
+.o_main_navbar .o_menu_brand,
+.o_form_view .oe_title h1,
+.o_form_view .oe_title .o_field_char input,
+.modal-title {
+    font-family: $koma-heading-font;
+    letter-spacing: -0.01em;
+}
+
+.o_main_navbar .o_menu_brand {
+    font-weight: 700;
+}
+
+.o_form_view .oe_title h1 {
+    font-weight: 600;
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tab title and favicon of every web.layout page (back-office shell,
+         login when Website is absent, error pages). -->
+    <template id="layout_title_favicon" inherit_id="web.layout" name="Koma: title and favicon">
+        <xpath expr="//title" position="attributes">
+            <attribute name="t-esc">title or 'Polyclinique Koma'</attribute>
+        </xpath>
+        <xpath expr="//link[@rel='shortcut icon']" position="attributes">
+            <attribute name="t-att-href">x_icon or '/koma_branding/static/img/favicon.ico'</attribute>
+        </xpath>
+    </template>
+
+    <!-- Login card: brand class for styling, and the "Powered by Odoo" link
+         replaced by the clinic's own line. -->
+    <template id="login_layout_brand" inherit_id="web.login_layout" name="Koma: login branding">
+        <!-- Classes are set via t-attf-class, which hasclass() cannot see. -->
+        <xpath expr="//div[contains(@t-attf-class, 'o_database_list')]" position="attributes">
+            <attribute name="t-attf-class" add="o_koma_login" separator=" "/>
+        </xpath>
+        <xpath expr="//a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=auth']" position="replace">
+            <span class="o_koma_login_footer">Polyclinique Koma · Libreville</span>
+        </xpath>
+    </template>
+
+    <!-- Website installed: /web/login renders inside website.layout, whose
+         <head> always preconnects to fonts.gstatic.com. A preconnect opens a
+         DNS + TCP + TLS connection to Google from every visitor's browser even
+         when no Google font is used. All Koma fonts are served locally. -->
+    <template id="website_layout_no_google_preconnect" inherit_id="website.layout" name="Koma: no Google Fonts preconnect">
+        <xpath expr="//link[@rel='preconnect'][@href='https://fonts.gstatic.com/']" position="replace"/>
+    </template>
+
+    <!-- "Powered by Odoo" badge in portal / website footers. -->
+    <template id="brand_promotion_message_koma" inherit_id="web.brand_promotion_message" name="Koma: no Odoo promotion">
+        <xpath expr="//t[@t-out]" position="replace"/>
+    </template>
+
+</odoo>

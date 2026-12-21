@@ -1,0 +1,76 @@
+// Polyclinique Koma: brand values injected ahead of web's primary variables.
+// Defined WITHOUT !default and prepended to web._assets_primary_variables, so
+// every `!default` that follows in web (and in other modules) keeps these.
+//
+// Palette: koma-spa/src/index.css and the logo (koma-spa/public/logo.png).
+//   #363865  navy of the logo disc: navbar + primary actions.
+//            White on it is 10.99:1 (WCAG AAA), so labels stay legible.
+//   #961d20  Koma crimson (website --primary): accent only, never the primary
+//            action colour. Odoo already uses red for danger/delete, and a red
+//            "Enregistrer" button would read as destructive in a clinical tool.
+
+$koma-navy: #363865;
+$koma-navy-dark: #26284a;
+$koma-crimson: #961d20;
+
+// Community brand colour drives $o-brand-odoo, $o-brand-primary, $o-action,
+// links and the navbar background (all `!default: $o-community-color`).
+$o-community-color: $koma-navy;
+
+// Navbar: darker navy hairline instead of Odoo's darkened purple.
+$o-navbar-border-bottom: 1px solid $koma-navy-dark;
+
+// ── Website frontend fonts (login page, portal) ─────────────────────────────
+// Website's default palette uses Inter / Inter Tight, which it @imports from
+// fonts.googleapis.com: every visitor's browser then calls Google. A font
+// config WITHOUT a 'url' key is never imported from Google; its @font-face
+// comes from koma_fonts.scss, pointing at the TTFs Odoo ships locally.
+// Same pairing as koma-ga.com: Montserrat headings, Open Sans text.
+// Both maps are `!default` in website, and website still merges its own
+// SYSTEM_FONTS entry on top, so the editor keeps a no-download option.
+$o-theme-font-configs: (
+    'Koma Open Sans': (
+        'family': ('Koma Open Sans', 'Open Sans', sans-serif),
+    ),
+    'Koma Montserrat': (
+        'family': ('Koma Montserrat', 'Montserrat', sans-serif),
+    ),
+);
+
+// ── Website frontend colours ───────────────────────────────────────────────
+// The website's five palette slots, mapped to the koma-ga.com tokens. This is
+// the same hook the website editor writes when an administrator picks colours,
+// so a later choice made in the editor still overrides these defaults.
+//   o-color-1  primary (buttons, links)      navy of the logo
+//   o-color-2  secondary / accent             Koma crimson
+//   o-color-3  light section background       koma-spa --light
+//   o-color-4  white
+//   o-color-5  dark text / dark sections      koma-spa --dark
+$o-user-color-palette: (
+    'o-color-1': $koma-navy,
+    'o-color-2': $koma-crimson,
+    'o-color-3': #f0f0f0,
+    'o-color-4': #ffffff,
+    'o-color-5': #111111,
+);
+
+// Website's default values palette, with the Koma fonts instead of Inter.
+// Button metrics are website's own defaults, kept unchanged.
+$o-website-values-palettes: (
+    (
+        'default-headings-font': 'Koma Montserrat',
+        'headings-font': 'Koma Montserrat',
+        'font': 'Koma Open Sans',
+
+        // The seal carries its name in small type around the rim: at the
+        // default 40px it is illegible. 3.5rem keeps it readable without
+        // turning the header into a banner.
+        'logo-height': 3.5rem,
+
+        'btn-padding-x': 1rem,
+        'btn-padding-x-sm': .5rem,
+        'btn-padding-y-lg': 1rem,
+        'btn-padding-x-lg': 2.5rem,
+        'btn-border-radius-lg': 2rem,
+    ),
+);
