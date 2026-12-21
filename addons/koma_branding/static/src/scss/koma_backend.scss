@@ -2,10 +2,23 @@
 // list/form data keep Odoo's system font stack: it is tuned for dense tables,
 // and a wider web font there would cost rows per screen for nursing staff.
 
-// Crimson accent under the navy navbar, drawn as an inset shadow so the
-// navbar height (and every layout computed from it) stays unchanged.
+// Crimson accent under the navy navbar. An inset shadow is painted beneath the
+// navbar's children, and the menu sections have their own background, so it
+// showed only at both ends. An absolutely positioned pseudo-element is drawn
+// above them, takes no space (navbar height and every layout computed from it
+// stay unchanged) and ignores clicks, so the menus underneath still work.
 .o_main_navbar {
-    box-shadow: inset 0 -2px 0 $koma-crimson;
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 2px;
+        background-color: $koma-crimson;
+        pointer-events: none;
+        z-index: 1;
+    }
 }
 
 // App name in the navbar, record titles and dialog titles: Montserrat, the
