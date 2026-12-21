@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Clinic contact details in place of website's placeholders
+    (+1 555-555-5556, info@yourcompany.example.com, "3575 Fake Buena Vista
+    Avenue"), in the three templates a fresh website actually renders.
+
+    Source of truth: koma-spa/src/data/contact.js.
+      · Two lines, in the order the clinic's management set: 65 19 44 15 is
+        the one that gets answered, so it comes first, and it is the only one
+        shown where a single number fits (the header).
+      · Retired numbers (077 593 212, 06 95 37 24) must never reappear here.
+    If contact.js changes, change this file too.
+
+    Each placeholder link is replaced whole, keeping core's classes, so the
+    header layouts and the website editor still treat them as theirs. The
+    inactive alternative footers and the drag-and-drop snippet templates keep
+    their placeholders: an administrator who switches to one edits it in the
+    editor.
+-->
+<odoo>
+
+    <!-- Header contact element: one branch per header layout. -->
+    <template id="header_text_element_contact" inherit_id="website.header_text_element" name="Koma: header contact details">
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'phone_mail'&quot;]//a[@href='tel:+1 555-555-5556']" position="replace">
+            <a href="tel:+24165194415" class="nav-link o_nav-link_secondary">
+                <small>
+                    <i class="fa fa-1x fa-fw fa-phone me-1"/>͏ <!-- Empty character needed to be able to delete the icon. -->
+                    <span class="o_force_ltr">+241 65 19 44 15</span>
+                </small>
+            </a>
+        </xpath>
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'phone_mail'&quot;]//a[@href='mailto:info@yourcompany.example.com']" position="replace">
+            <a href="mailto:contact@koma-ga.com" class="nav-link o_nav-link_secondary">
+                <small>
+                    <i class="fa fa-1x fa-fw fa-envelope me-1"/>
+                    contact@koma-ga.com
+                </small>
+            </a>
+        </xpath>
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'mail'&quot;]//a[@href='mailto:info@yourcompany.example.com']" position="replace">
+            <a href="mailto:contact@koma-ga.com" class="nav-link o_nav-link_secondary">
+                <small><i class="fa fa-1x fa-fw fa-envelope me-1"/> contact@koma-ga.com</small>
+            </a>
+        </xpath>
+        <!-- Core names this branch "mail_stretched", but it shows a phone. -->
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'mail_stretched'&quot;]//a[@href='tel:+1 555-555-5556']" position="replace">
+            <a href="tel:+24165194415" class="nav-link o_nav-link_secondary p-2 o_navlink_background_hover d-flex align-items-center h-100 text-reset">
+                <i class="fa fa-1x fa-fw fa-phone me-1"/>
+                <span class="o_force_ltr"><small>+241 65 19 44 15</small></span>
+            </a>
+        </xpath>
+        <!-- Default layout: the one this website renders. -->
+        <xpath expr="//t[@t-else='']//a[@href='tel:+1 555-555-5556']" position="replace">
+            <a href="tel:+24165194415" class="nav-link o_nav-link_secondary p-2">
+                <i class="fa fa-1x fa-fw fa-phone me-1"/>
+                <span class="o_force_ltr"><small>+241 65 19 44 15</small></span>
+            </a>
+        </xpath>
+    </template>
+
+    <!-- Default footer, "Connect with us" column: email, then both lines. -->
+    <template id="footer_custom_contact" inherit_id="website.footer_custom" name="Koma: footer contact details">
+        <xpath expr="//li[a[@href='mailto:info@yourcompany.example.com']]" position="replace">
+            <li><i class="fa fa-envelope fa-fw me-2"/><a href="mailto:contact@koma-ga.com">contact@koma-ga.com</a></li>
+        </xpath>
+        <xpath expr="//li[a[@href='tel:+1 555-555-5556']]" position="replace">
+            <li><i class="fa fa-phone fa-fw me-2"/><a href="tel:+24165194415"><span class="o_force_ltr">+241 65 19 44 15</span></a></li>
+            <li><i class="fa fa-phone fa-fw me-2"/><a href="tel:+24177593212"><span class="o_force_ltr">+241 77 59 32 12</span></a></li>
+            <li><i class="fa fa-globe fa-fw me-2"/><a href="https://polycliniquekoma.com">polycliniquekoma.com</a></li>
+        </xpath>
+    </template>
+
+    <!-- /contactus: the address block beside the form. -->
+    <template id="contactus_details" inherit_id="website.contactus" name="Koma: contact page details">
+        <xpath expr="//ul[li/span[text()='3575 Fake Buena Vista Avenue']]/preceding-sibling::h5[1]" position="replace">
+            <h5>Polyclinique Koma</h5>
+        </xpath>
+        <xpath expr="//ul[li/span[text()='3575 Fake Buena Vista Avenue']]" position="replace">
+            <ul class="list-unstyled mb-0 ps-2">
+                <li><i class="fa fa-map-marker fa-fw me-2"/><span>Batterie IV, Libreville, Gabon</span></li>
+                <li><i class="fa fa-phone fa-fw me-2"/><a href="tel:+24165194415"><span class="o_force_ltr">+241 65 19 44 15</span></a></li>
+                <li><i class="fa fa-phone fa-fw me-2"/><a href="tel:+24177593212"><span class="o_force_ltr">+241 77 59 32 12</span></a></li>
+                <li><i class="fa fa-1x fa-fw fa-envelope me-2"/><a href="mailto:contact@koma-ga.com">contact@koma-ga.com</a></li>
+                <li><i class="fa fa-globe fa-fw me-2"/><a href="https://polycliniquekoma.com">polycliniquekoma.com</a></li>
+            </ul>
+        </xpath>
+    </template>
+
+</odoo>

@@ -7,6 +7,14 @@
         <record id="base.main_company" model="res.company">
             <field name="name">Polyclinique Koma</field>
             <field name="logo" type="base64" file="koma_branding/static/img/logo.png"/>
+            <!-- Coordonnées : koma-spa/src/data/contact.js fait foi (ligne
+                 principale 65 19 44 15, celle qui est décrochée). -->
+            <field name="street">Batterie IV</field>
+            <field name="city">Libreville</field>
+            <field name="country_id" ref="base.ga"/>
+            <field name="phone">+241 65 19 44 15</field>
+            <field name="email">contact@koma-ga.com</field>
+            <field name="website">https://polycliniquekoma.com</field>
             <!-- Report layout (devis, factures, bulletins) : marine du logo en
                  couleur principale, rouge Koma en secondaire. -->
             <field name="primary_color">#363865</field>
