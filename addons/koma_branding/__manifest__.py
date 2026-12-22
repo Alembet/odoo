@@ -38,6 +38,7 @@ des données (modifiables dans Paramètres > Sociétés).
             "koma_branding/static/src/scss/koma_fonts.scss",
             "koma_branding/static/src/scss/koma_backend.scss",
             "koma_branding/static/src/js/koma_title.js",
+            "koma_branding/static/src/js/koma_user_menu.js",
         ],
         "web.assets_frontend": [
             "koma_branding/static/src/scss/koma_fonts.scss",
