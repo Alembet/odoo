@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Outgoing emails: Odoo's two notification layouts end with "Powered by Odoo"
+    linking to odoo.com. These emails reach patients and partners, so the
+    footer names the clinic instead, without a link. The "Unfollow" link
+    beside it is kept as is.
+-->
+<odoo>
+
+    <template id="mail_notification_layout_koma" inherit_id="mail.mail_notification_layout" name="Koma: email footer">
+        <xpath expr="//div[@t-if='show_footer'][a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=email']]" position="replace">
+            <div t-if="show_footer" style="color: #555555; font-size:11px;">
+                Polyclinique KOMA
+                <span t-if="show_unfollow" id="mail_unfollow">
+                    | <a href="/mail/unfollow" style="text-decoration:none; color:#555555;">Unfollow</a>
+                </span>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="mail_notification_light_koma" inherit_id="mail.mail_notification_light" name="Koma: email footer (light)">
+        <xpath expr="//td[a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=email']]" position="replace">
+            <td align="center" style="min-width: 590px;">
+                Polyclinique KOMA
+                <span t-if="show_unfollow" id="mail_unfollow">
+                    | <a href="/mail/unfollow" style="text-decoration:none; color:#555555;">Unfollow</a>
+                </span>
+            </td>
+        </xpath>
+    </template>
+
+</odoo>

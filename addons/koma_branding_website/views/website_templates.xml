@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Website installed: /web/login renders inside website.layout, whose
+         <head> always preconnects to fonts.gstatic.com. A preconnect opens a
+         DNS + TCP + TLS connection to Google from every visitor's browser even
+         when no Google font is used. All Koma fonts are served locally. -->
+    <template id="website_layout_no_google_preconnect" inherit_id="website.layout" name="Koma: no Google Fonts preconnect">
+        <xpath expr="//link[@rel='preconnect'][@href='https://fonts.gstatic.com/']" position="replace"/>
+    </template>
+
+</odoo>

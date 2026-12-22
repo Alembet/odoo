@@ -1,0 +1,57 @@
+// Website-only theme variables, loaded right after koma_branding's
+// primary_variables.scss (which defines $koma-navy / $koma-crimson).
+
+// ── Website frontend fonts (login page, portal) ─────────────────────────────
+// Website's default palette uses Inter / Inter Tight, which it @imports from
+// fonts.googleapis.com: every visitor's browser then calls Google. A font
+// config WITHOUT a 'url' key is never imported from Google; its @font-face
+// comes from koma_fonts.scss, pointing at the TTFs Odoo ships locally.
+// Same pairing as koma-ga.com: Montserrat headings, Open Sans text.
+// Both maps are `!default` in website, and website still merges its own
+// SYSTEM_FONTS entry on top, so the editor keeps a no-download option.
+$o-theme-font-configs: (
+    'Koma Open Sans': (
+        'family': ('Koma Open Sans', 'Open Sans', sans-serif),
+    ),
+    'Koma Montserrat': (
+        'family': ('Koma Montserrat', 'Montserrat', sans-serif),
+    ),
+);
+
+// ── Website frontend colours ───────────────────────────────────────────────
+// The website's five palette slots, mapped to the koma-ga.com tokens. This is
+// the same hook the website editor writes when an administrator picks colours,
+// so a later choice made in the editor still overrides these defaults.
+//   o-color-1  primary (buttons, links)      navy of the logo
+//   o-color-2  secondary / accent             Koma crimson
+//   o-color-3  light section background       koma-spa --light
+//   o-color-4  white
+//   o-color-5  dark text / dark sections      koma-spa --dark
+$o-user-color-palette: (
+    'o-color-1': $koma-navy,
+    'o-color-2': $koma-crimson,
+    'o-color-3': #f0f0f0,
+    'o-color-4': #ffffff,
+    'o-color-5': #111111,
+);
+
+// Website's default values palette, with the Koma fonts instead of Inter.
+// Button metrics are website's own defaults, kept unchanged.
+$o-website-values-palettes: (
+    (
+        'default-headings-font': 'Koma Montserrat',
+        'headings-font': 'Koma Montserrat',
+        'font': 'Koma Open Sans',
+
+        // The seal carries its name in small type around the rim: at the
+        // default 40px it is illegible. 3.5rem keeps it readable without
+        // turning the header into a banner.
+        'logo-height': 3.5rem,
+
+        'btn-padding-x': 1rem,
+        'btn-padding-x-sm': .5rem,
+        'btn-padding-y-lg': 1rem,
+        'btn-padding-x-lg': 2.5rem,
+        'btn-border-radius-lg': 2rem,
+    ),
+);

@@ -24,13 +24,6 @@
             <field name="font">Open_Sans</field>
         </record>
 
-        <record id="website.default_website" model="website">
-            <field name="name">Polyclinique Koma</field>
-            <!-- Replaces the grey "YourLogo" placeholder in the site header,
-                 which also frames the login page. -->
-            <field name="logo" type="base64" file="koma_branding/static/img/logo.png"/>
-            <field name="favicon" type="base64" file="koma_branding/static/img/favicon.ico"/>
-        </record>
 
     </data>
 </odoo>

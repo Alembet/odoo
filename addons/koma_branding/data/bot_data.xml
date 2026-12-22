@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The Discuss system bot ("OdooBot") posts welcome and system messages
+         to every user: name it after the clinic, with its seal. A function,
+         not a <record>: base.partner_root is base's and flagged noupdate, so
+         a record here would be skipped on upgrade. Runs on every upgrade. -->
+    <function model="res.partner" name="_koma_rebrand_root_partner"/>
+</odoo>
